@@ -20,9 +20,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: Zip'i aç (ilk kurulum)
         run: |
-          if [ -f kim-kazanir-otomasyon.zip ]; then
-            unzip -o -q kim-kazanir-otomasyon.zip -x '.github/*' && git rm -q kim-kazanir-otomasyon.zip
+          shopt -s nullglob
+          ls -la
+          for z in *.zip; do
+            echo "Açılıyor: $z"
+            unzip -o -q "$z" -x '.github/*' '*/.github/*'
+            git rm -q "$z"
+          done
+          if [ ! -f package.json ]; then
+            d=$(dirname "$(find . -name package.json -not -path './node_modules/*' | head -1)")
+            if [ -n "$d" ] && [ "$d" != "." ]; then cp -r "$d"/. . && rm -rf "$d"; fi
           fi
+          if [ ! -f package.json ]; then echo "HATA: zip bulunamadı. Depoya kim-kazanir-otomasyon.zip yükleyin."; exit 1; fi
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
