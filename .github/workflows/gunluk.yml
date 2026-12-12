@@ -1,0 +1,56 @@
+name: Kim Kazanir gunluk video
+on:
+  schedule:
+    - cron: '17 9 * * *'    # 12:17 Türkiye
+    - cron: '17 13 * * *'   # 16:17 Türkiye
+    - cron: '17 17 * * *'   # 20:17 Türkiye
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 'Kaç video üretilsin'
+        default: '1'
+permissions:
+  contents: write
+concurrency: kimkazanir
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip'i aç (ilk kurulum)
+        run: |
+          if [ -f kim-kazanir-otomasyon.zip ]; then
+            unzip -o -q kim-kazanir-otomasyon.zip -x '.github/*' && git rm -q kim-kazanir-otomasyon.zip
+          fi
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q numpy
+      - run: npm install --no-audit --no-fund
+      - name: Videoyu üret
+        run: node run.mjs "${{ github.event.inputs.count || '1' }}"
+      - name: GitHub Release olarak yayınla
+        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+        run: |
+          shopt -s nullglob
+          for j in out/*.json; do
+            id=$(jq -r .id "$j"); tag="$id-$(date +%Y%m%d%H%M)"
+            jq -r '.title + "\n\n" + .description' "$j" > notes.txt
+            gh release create "$tag" "out/$id.mp4" "$j" --title "$(jq -r .title "$j")" --notes-file notes.txt
+          done
+      - name: YouTube'a yükle (anahtarlar girildiyse)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
+        run: |
+          if [ -z "$YT_REFRESH_TOKEN" ]; then echo "YouTube anahtarı yok, yükleme atlandı (video Releases'ta)."; exit 0; fi
+          for j in out/*.json; do python3 yt_upload.py "$j"; done
+      - name: Sırayı kaydet
+        run: |
+          git config user.name "kim-kazanir-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Sıra güncellendi" || exit 0
+          git push
