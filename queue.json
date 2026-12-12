@@ -1,0 +1,18 @@
+[
+ {"id":"t1-sf1","type":"tour","slot":"sf0","part":5,"label":"YARI FİNAL · PART 5"},
+ {"id":"t1-sf2","type":"tour","slot":"sf1","part":6,"label":"YARI FİNAL · PART 6"},
+ {"id":"t1-final","type":"tour","slot":"final","part":7,"label":"FİNAL · PART 7"},
+ {"id":"m-nap-mil","type":"match","teams":["NAP","MIL"],"label":"SERIE A · BU HAFTA"},
+ {"id":"m-laz-rom","type":"match","teams":["LAZ","ROM"],"label":"DERBY DELLA CAPITALE"},
+ {"id":"m-ol-om","type":"match","teams":["OL","OM"],"label":"LIGUE 1 · BU HAFTA"},
+ {"id":"m-liv-mun","type":"match","teams":["LIV","MUN"],"label":"PREMIER LİG"},
+ {"id":"m-ars-tot","type":"match","teams":["ARS","TOT"],"label":"NORTH LONDON DERBY"},
+ {"id":"m-bmu-bvb","type":"match","teams":["BMU","BVB"],"label":"DER KLASSIKER"},
+ {"id":"m-juv-int","type":"match","teams":["JUV","INT"],"label":"DERBY D'ITALIA"},
+ {"id":"m-atm-rma","type":"match","teams":["ATM","RMA"],"label":"MADRID DERBİSİ"},
+ {"id":"m-psg-om","type":"match","teams":["PSG","OM"],"label":"LE CLASSIQUE"},
+ {"id":"m-gs-bjk","type":"match","teams":["GS","BJK"],"label":"DERBİ"},
+ {"id":"m-fb-gs","type":"match","teams":["FB","GS"],"label":"DEV DERBİ"},
+ {"id":"m-bjk-ts","type":"match","teams":["BJK","TS"],"label":"DERBİ"},
+ {"id":"m-mci-liv","type":"match","teams":["MCI","LIV"],"label":"PREMIER LİG"}
+]
